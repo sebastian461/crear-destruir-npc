@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://s4riq7s635w7"]
+
+[ext_resource type="Script" uid="uid://d2f0101oshk0m" path="res://escenas/escenario/escenario.gd" id="1_24wlr"]
+[ext_resource type="PackedScene" uid="uid://ccm3lkf5h1xsi" path="res://escenas/personaje/personaje.tscn" id="2_5w25t"]
+
+[node name="Escenario" type="Node2D" unique_id=701323996]
+script = ExtResource("1_24wlr")
+npc = ExtResource("2_5w25t")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1389369483]
