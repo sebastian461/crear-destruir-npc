@@ -4,7 +4,7 @@ extends Node2D
 
 #INFO variable de Nodo que no existe en la escena
 @export var npc: PackedScene
-var numero_de_personajes: int = 0
+var existe_personaje: bool = false
 var nuevo_npc
 
 # Called when the node enters the scene tree for the first time.
@@ -12,10 +12,10 @@ func _ready() -> void:
 	pass
 
 func _physics_process(delta: float) -> void:
-	if numero_de_personajes == 1:
+	if existe_personaje:
 		destruir_personaje()
 	
-	if numero_de_personajes == 0:
+	if !existe_personaje:
 		crear_personaje()
 
 func crear_personaje() -> void:
@@ -24,12 +24,12 @@ func crear_personaje() -> void:
 		nuevo_npc = npc.instantiate()
 		nuevo_npc.position = Vector2i(-700, 0)
 		add_child(nuevo_npc)
-		numero_de_personajes += 1
+		existe_personaje = true
 
 func destruir_personaje() -> void:
 	if nuevo_npc.position.x > 700:
 		nuevo_npc.queue_free()
-		numero_de_personajes -= 1
+		existe_personaje = false
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

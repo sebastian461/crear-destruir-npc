@@ -1,16 +1,20 @@
 [gd_scene format=3 uid="uid://ccm3lkf5h1xsi"]
 
-[ext_resource type="Texture2D" uid="uid://dj67uabyiobl7" path="res://icon.svg" id="1_jqp8e"]
 [ext_resource type="Script" uid="uid://b7qi2oqt6b1as" path="res://escenas/personaje/personaje.gd" id="1_yv5yb"]
+[ext_resource type="Texture2D" uid="uid://c4fv77nmytma7" path="res://sprites/sprite0.png" id="2_dsp2h"]
+[ext_resource type="Texture2D" uid="uid://cikbilloeocnd" path="res://sprites/sprite1.png" id="3_8trwc"]
+[ext_resource type="Texture2D" uid="uid://w76ky03qis57" path="res://sprites/sprite2.png" id="4_fvrxm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jqp8e"]
 size = Vector2(126, 126)
 
-[node name="Personaje" type="CharacterBody2D" unique_id=890532298]
+[node name="Personaje" type="CharacterBody2D" unique_id=890532298 node_paths=PackedStringArray("sprite")]
 script = ExtResource("1_yv5yb")
+lista_sprites = Array[Texture2D]([ExtResource("2_dsp2h"), ExtResource("3_8trwc"), ExtResource("4_fvrxm")])
+sprite = NodePath("Sprite2D")
+escala_fija = Vector2(0.3, 0.3)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1695460122]
-texture = ExtResource("1_jqp8e")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=18517501]
 shape = SubResource("RectangleShape2D_jqp8e")
